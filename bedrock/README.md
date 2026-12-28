@@ -460,54 +460,37 @@ CREATE TABLE personalized_recommendation_input AS
 
 ## <a name="step-9"></a>Consume final topic and recommend shoes to customers with aws bedrock
 
-1. Use confluent UI to create connection with bedrock. Navigate to integrations under environment.
+1. Create a connection with Bedrock.
 
-<div align="center" padding=25px>
-    <img src="../common/images/env-integrations.png" width=75% height=75%>
-</div>
+```sql
+CREATE CONNECTION `bedrock_connection`
+WITH (
+  'type' = 'bedrock',
+  'endpoint' = 'https://bedrock-runtime.us-east-1.amazonaws.com/model/global.anthropic.claude-haiku-4-5-20251001-v1:0/invoke',
+  'aws-access-key' = '<NEW_ACCESS_KEY>',
+  'aws-secret-key' = '<NEW_SECRET_KEY>',
+  'aws-session-token' = '<NEW_SESSION_TOKEN>'
+);
 
-2. Navigate to connections and add connections.
+```
 
-<div align="center" padding=25px>
-    <img src="../common/images/integrations-connection.png" width=75% height=75%>
-</div>
-
-4. Copy the AWS Credentails from AWS dashboard.
-
-<div align="center" padding=25px>
-    <img src="../common/images/aws-creds.png" width=75% height=75%>
-</div>
-
->**Note:** Alternatively you can create a new AWS user and assign AmazonBedrockFullAccess policy and generate the Key and secret for this user. <br> <div align="center"><img src="../common/images/aws-bedrock-creds.png" width=75% height=75%></div>
-
-5. Select Bedrock, add above aws credentials and bedrock endpoint url:
-    https://bedrock-runtime.us-east-1.amazonaws.com/model/meta.llama3-8b-instruct-v1:0/invoke
-    
-<div align="center" padding=25px>
-    <img src="../common/images/bedrock-int.png" width=75% height=75%>
-</div>
-
-6. After creating the connection validate if the integration is created sucessfully.
-
-<div align="center" padding=25px>
-    <img src="../common/images/bedrock-int-validate.png" width=75% height=75%>
-</div>
-
-7. Use the same connection to create a model in flink.
+2. Use the same connection to create a model in flink.
 
 ```sql
 CREATE MODEL RECOMMEND_BEDROCK
-INPUT (`text` VARCHAR(2147483647)) 
-OUTPUT (`output` VARCHAR(2147483647)) 
-WITH ( 
-    'bedrock.connection' = 'bedrock-connection', 
-    'bedrock.system_prompt' = 'Generate a personalized product recommendation message',
-    'provider' = 'bedrock', 
-    'task' = 'text_generation' 
-    );
+INPUT (text STRING)
+OUTPUT (response STRING)
+WITH (
+  'provider' = 'bedrock',
+  'task' = 'text_generation',
+  'bedrock.input_format' = 'ANTHROPIC-MESSAGES',
+  'bedrock.connection' = 'bedrock_connection',
+  'bedrock.params.max_tokens' = '1024'
+);
+
 ```
 
-8. Use the bedrock model to get shoes/brands recommendation based upon the input gathered in the final topic.
+3. Use the bedrock model to get shoes/brands recommendation based upon the input gathered in the final topic.
 
 ```sql
 SELECT * FROM personalized_recommendation_input, 
@@ -520,7 +503,7 @@ LATERAL TABLE(
 ```
 
 ```sql
-CREATE TABLE Recommendations AS SELECT customer_id , output FROM personalized_recommendation_input, 
+CREATE TABLE Recommendations AS SELECT customer_id , response FROM personalized_recommendation_input, 
 LATERAL TABLE( 
     ML_PREDICT('RECOMMEND_BEDROCK' ,'Customer Segment:' || customer_segment || 
     ' , Trending Brands:' || trending_brands || 
