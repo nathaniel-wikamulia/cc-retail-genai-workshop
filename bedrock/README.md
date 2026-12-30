@@ -16,9 +16,8 @@
 7. [Create Atlas MongoDB Source Connector for shoes and customers details](#step-7)
 8. [Stream Processing with Flink for getting trendy products, customer segements, and combine the records into one topic](#step-8)
 9. [Consume final topic and recommend shoes to customers with aws bedrock](#step-9)
-10. [Elasticsearch Monitoring](#step-10)
-11. [Clean Up Resources](#step-11)
-12. [Confluent Resources and Further Testing](#step-12)
+10. [Clean Up Resources](#step-10)
+11. [Confluent Resources and Further Testing](#step-11)
 ***
 
 ## **Prerequisites**
@@ -514,7 +513,7 @@ LATERAL TABLE(
 
 <div align="center"><img src="../common/images/final-message.png" width=75% height=75%></div>
 
-## <a name="step-11"></a>Clean Up Resources
+## <a name="step-10"></a>Clean Up Resources
 
 Deleting the resources you created during this workshop will prevent you from incurring additional charges. 
 
@@ -539,7 +538,7 @@ Deleting the resources you created during this workshop will prevent you from in
 </div>
 *** 
 
-## <a name="step-12"></a>Confluent Resources and Further Testing
+## <a name="step-11"></a>Confluent Resources and Further Testing
 
 Here are some links to check out if you are interested in further testing:
 - [Confluent Cloud Documentation](https://docs.confluent.io/cloud/current/overview.html)
