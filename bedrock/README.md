@@ -514,67 +514,6 @@ LATERAL TABLE(
 
 <div align="center"><img src="../common/images/final-message.png" width=75% height=75%></div>
 
-## <a name="step-10"></a>Elasticsearch Monitoring
-
-The next step is to sink topics to elasticsearch for analytics and monitoring.
-
-You can either use Elasticsearch Cloud services or self manage the elasticsearch with docker. Refer [`elk`](elk) for steps.
-
-1. First, navigate to your workshop cluster.
-2. Next, click on the **Connectors** link on the navigation menu.
-3. Click on **Add Connector**
-4. Now search for elastic 
-
-<div align="center" padding=25px>
-    <img src="../common/images/elasticsearch-connector.png" width=75% height=75%>
-</div>
-
-5. Enter the following configuration details in the setup wizard. The remaining fields can be left blank or default.
-<div align="center">
-
-| Setting                            | Value                                               |
-|------------------------------------|-----------------------------------------------------|
-| Topic names                        | customer_segments_table , top_products_every_minute |
-| API Key                            | [*from step 5*](#step-5)                            |
-| API Secret                         | [*from step 5*](#step-5)                            |
-| Connection URI                     | < Elasticsearch Server URL >                        |
-| Connection user                    | < Elasticsearch Username >                          |
-| Connection password                | < Elasticsearch Password >                          |
-| Input kakfa record value format    | AVRO                                                |
-| Key ignore                         | true                                                |
-| Tasks                              | 1                                                   |
-| Name                               | ElasticsearchSinkConnector_monitoring               |
-> **Note:** It may take a few moments for the connectors to launch. Check the status and when both are ready, the status should show *running*. <br>      
-</div>
-
-<br>
-
-
-
-6. Review your selections and then click **Launch**.
-
-7. Next step is to create Elasticsearch data-views and kibana-dashboard. You can use [`elasticsearch.ndjson`](elasticsearch.ndjson) to import the dashbaord.
-
-8. Now Visit Elasticsearch UI and select Stack Management page under Management from the hamburger menu.
-<div align="center" padding=25px><img src="../common/images/elasticsearch-1.png" width=75% height=75%></div>
-
-9. Proceed to Saved Objects page under kibana section
-<div align="center" padding=25px><img src="../common/images/elasticsearch-2.png" width=75% height=75%></div>
-
-10. Import dashboard template from [`elasticsearch.ndjson`](elasticsearch.ndjson) file.
-
-<div align="center" padding=25px><img src="../common/images/elasticsearch-3.png" width=75% height=75%></div>
-<br>
-<div align="center" padding=25px><img src="../common/images/elasticsearch-4.png" width=75% height=75%></div>
-<br>
-<div align="center" padding=25px><img src="../common/images/elasticsearch-5.png" width=75% height=75%></div>
-
-11. Once dashboard imported successfully , visit Dashboards page under Analytics section.
-
-<div align="center" padding=25px><img src="../common/images/elasticsearch-6.png" width=75% height=75%></div>
-<br>
-<div align="center" padding=25px><img src="../common/images/elasticsearch-7.png" width=90% height=90%></div>
-
 ## <a name="step-11"></a>Clean Up Resources
 
 Deleting the resources you created during this workshop will prevent you from incurring additional charges. 
@@ -610,7 +549,6 @@ Here are some links to check out if you are interested in further testing:
 - [Flink SQL Reference](https://docs.confluent.io/cloud/current/flink/reference/overview.html)
 - [Flink SQL Functions](https://docs.confluent.io/cloud/current/flink/reference/functions/overview.html)
 - [Flink GenAI](https://www.confluent.io/blog/flinkai-realtime-ml-and-genai-confluent-cloud/)
-- [Elasticsearch Sink Connector](https://docs.confluent.io/cloud/current/connectors/cc-elasticsearch-service-sink.html)
 
 ***
 
